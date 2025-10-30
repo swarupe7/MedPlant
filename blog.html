@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MedPlant - The Green World</title>
     <meta name="description" content="Explore the significance of green trees and vegetation">
-    <meta name="keywords" content="MedPlant, Green Trees, Vegetation">
+    <meta name="keywords" content="MedPlant, Green Trees, Vegetation, Environment, Nature">
     <meta name="theme-color" content="#71bf45">
-    
-    <!-- Open Graph Meta Tags -->
+
+    <!-- Open Graph Meta -->
     <meta property="og:title" content="MedPlant - The Green World">
     <meta property="og:description" content="Explore the significance of green trees and vegetation">
-    <meta property="og:image" content="https://example.com/your-image.jpg">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourwebsite.com">
-    <link rel="stylesheet" href="styles/style.css">
+
+    <!-- Fonts & Styles -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap">
+
     <style>
         body {
             font-family: 'Open Sans', sans-serif;
@@ -24,6 +24,8 @@
             color: #fff;
             margin: 0;
             padding: 0;
+            scroll-behavior: smooth;
+            transition: background-color 0.4s, color 0.4s;
         }
 
         header {
@@ -36,133 +38,237 @@
             margin: 0;
         }
 
-        /* Style your sections creatively */
         section {
             background-color: rgba(255, 255, 255, 0.1);
             padding: 2rem;
-            margin: 2rem 0;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            color: #333;
-            position: relative;
+            margin: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            color: #e6e6e6;
+            animation: fadeIn 1s ease-in-out;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        section:hover {
+            transform: translateY(-4px);
         }
 
         h2 {
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             color: #71bf45;
         }
 
         p {
-            font-size: 1.5rem;
-            line-height: 1.6;
+            font-size: 1.2rem;
+            line-height: 1.7;
         }
 
         .pic {
-            width: 100vw;
-            height: 100vh;
-            object-fit: cover;
-            border-radius: 0;
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .pic:hover {
-            transform: scale(1.05);
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
         }
 
         nav {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.08);
             padding: 1rem;
             position: sticky;
             top: 0;
             z-index: 999;
+            backdrop-filter: blur(8px);
         }
 
         ul {
             list-style: none;
-            padding: 0;
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
         }
 
         li {
-            margin: 0 1rem;
+            margin: 0.5rem 1rem;
         }
 
         a {
             text-decoration: none;
             color: #fff;
-            font-size: 1.5rem;
-            transition: color 0.3s ease-in-out;
+            font-size: 1.2rem;
+            transition: color 0.3s, text-shadow 0.3s;
         }
 
-        a:hover {
+        a:hover, .active {
             color: #71bf45;
+            text-shadow: 0 0 10px #71bf45;
         }
 
         @keyframes fadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .animated {
-            animation: fadeIn 1s ease-in-out;
+        /* Dark/Light Mode Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: #71bf45;
+            border: none;
+            color: #fff;
+            padding: 0.7rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
         }
 
-        .plant {
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            opacity: 0.7;
-            transform: rotate(45deg);
+        .theme-toggle:hover {
+            background: #5aa535;
+        }
+
+        .light-mode {
+            background-color: #f0f0f0;
+            color: #222;
+        }
+
+        .light-mode nav {
+            background-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .light-mode h2 {
+            color: #3b7a2a;
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #71bf45;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: background 0.3s ease;
+        }
+
+        #backToTop:hover {
+            background: #5aa535;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: rgba(255,255,255,0.08);
+            margin-top: 2rem;
         }
     </style>
 </head>
+
 <body>
-<nav>
-    <ul>
-        <li><a href="#section1">Introduction</a></li>
-        <li><a href="#section2">Oxygen</a></li>
-        <li><a href="#section3">Biodiversity</a></li>
-        <li><a href="#section4">Climate Change</a></li>
-        <li><a href="#section5">Mental Health</a></li>
-        <li><a href="#section6">Sustainability</a></li>
-        <li><a href="#section7">Conclusion</a></li>
-    </ul>
-</nav>
-<header>
-    <h1>MedPlant - The Green World</h1>
-</header>
-<main>
-    <section id="section1" class="animated">
-        <img src="https://example.com/plant.png" alt="Decorative Plant" class="plant">
-        <img src="https://images.unsplash.com/photo-1593412369977-d3b53ca6b53a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Full Screen Image" class="pic">
-        <h2>Introduction</h2>
-        <p>
-            In the bustling urban landscape, where concrete jungles prevail, it is easy to overlook the importance of green trees and vegetation. However, beneath the surface lies a world of ecological marvels, offering invaluable benefits to both nature and humankind. In this blog, we will delve into the significance of these emerald wonders, showcasing their importance through captivating images of plants and plant-based themes.
-        </p>
-    </section>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeBtn">Light Mode</button>
 
-    <!-- Add more styled sections for each topic -->
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#section1" class="active">Introduction</a></li>
+            <li><a href="#section2">Oxygen</a></li>
+            <li><a href="#section3">Biodiversity</a></li>
+            <li><a href="#section4">Climate Change</a></li>
+            <li><a href="#section5">Mental Health</a></li>
+            <li><a href="#section6">Sustainability</a></li>
+            <li><a href="#section7">Conclusion</a></li>
+        </ul>
+    </nav>
 
-    <!-- Include interactive elements like buttons -->
-    <section class="section8 animated">
-        <h2>Explore More</h2>
-        <p>Ready to dive deeper into the world of green trees and vegetation?</p>
-        <a href="#section1" class="btn">Start Reading</a>
-    </section>
-</main>
+    <header>
+        <h1>MedPlant - The Green World</h1>
+        <p>Discover how plants sustain our lives and heal the planet.</p>
+    </header>
+
+    <main>
+        <section id="section1">
+            <img src="https://images.unsplash.com/photo-1593412369977-d3b53ca6b53a?auto=format&fit=crop&w=1470&q=80" alt="Nature view" class="pic">
+            <h2>Introduction</h2>
+            <p>In the modern world, where cities expand and green spaces shrink, plants play an unspoken yet crucial role in our survival. This blog explores how vegetation shapes our ecosystem, health, and climate stability.</p>
+        </section>
+
+        <section id="section2">
+            <h2>The Oxygen Cycle</h2>
+            <p>Trees are our silent oxygen factories. Through photosynthesis, they absorb carbon dioxide and release life-giving oxygen, maintaining the delicate atmospheric balance that sustains all living beings.</p>
+        </section>
+
+        <section id="section3">
+            <h2>Biodiversity Balance</h2>
+            <p>Forests and plant habitats harbor an immense variety of species, contributing to genetic diversity and ecological stability. A single tree can support thousands of organisms — from fungi to birds.</p>
+        </section>
+
+        <section id="section4">
+            <h2>Climate Change Mitigation</h2>
+            <p>Green cover acts as a carbon sink, absorbing greenhouse gases and cooling the environment. Planting trees and preserving green zones is one of the simplest yet most powerful climate actions we can take.</p>
+        </section>
+
+        <section id="section5">
+            <h2>Plants and Mental Health</h2>
+            <p>Being around plants reduces stress, improves focus, and boosts happiness. Green therapy and urban gardening are now scientifically proven methods to enhance mental well-being.</p>
+        </section>
+
+        <section id="section6">
+            <h2>Towards Sustainability</h2>
+            <p>Integrating plant-based solutions into architecture, energy, and food systems helps build a sustainable future — one rooted in harmony with nature rather than its exploitation.</p>
+        </section>
+
+        <section id="section7">
+            <h2>Conclusion</h2>
+            <p>Plants are more than just greenery — they are the lungs, heart, and soul of our planet. Protecting them means protecting ourselves and every generation yet to come.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MedPlant | All Rights Reserved</p>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop">&#8679;</button>
+
+    <script>
+        // Theme Toggle
+        const themeBtn = document.getElementById('themeBtn');
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            themeBtn.textContent = document.body.classList.contains('light-mode') ? 'Dark Mode' : 'Light Mode';
+        });
+
+        // Active Link Highlight
+        const navLinks = document.querySelectorAll("nav a");
+        window.addEventListener("scroll", () => {
+            let fromTop = window.scrollY + 100;
+            navLinks.forEach(link => {
+                let section = document.querySelector(link.hash);
+                if (
+                    section.offsetTop <= fromTop &&
+                    section.offsetTop + section.offsetHeight > fromTop
+                ) {
+                    link.classList.add("active");
+                } else {
+                    link.classList.remove("active");
+                }
+            });
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById("backToTop");
+        window.onscroll = function() {
+            backToTop.style.display = (document.documentElement.scrollTop > 400) ? "block" : "none";
+        };
+        backToTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    </script>
 </body>
 </html>
-
-    
-
-      
-          
-             
-        
